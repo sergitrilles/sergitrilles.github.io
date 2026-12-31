@@ -32,7 +32,10 @@ jobs:
         env:
           SITE_DIR: ${{ github.workspace }}
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
-        run: python .privado/tools/visitas.py | grep -i -E "error|aviso|visitas:" || true
+        # si el script falla, la tarea también: así GitHub avisa por correo en lugar de callarse
+        run: |
+          set -o pipefail
+          python .privado/tools/visitas.py | grep -i -E "error|aviso|visitas:" || [ "${PIPESTATUS[0]}" -eq 0 ]
 
       - name: Publicar
         run: |

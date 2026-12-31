@@ -196,7 +196,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
   <footer><span>© 2026 Sergi Trilles Oliver</span><span class="org"><a href="https://www.uji.es/institucional/estructura/personal/?p_profesor=178620" target="_blank" rel="noopener">Universitat Jaume I</a> · <a href="https://www.init.uji.es/en/the-institute/" target="_blank" rel="noopener">INIT</a> · <a href="https://geotec.uji.es/" target="_blank" rel="noopener">GEOTEC</a></span><span>Citas: Google Scholar</span></footer>
 </div>
 
-<script src="i18n.js?v=25"></script>
+<script src="i18n.js?v=26"></script>
 <script>
 (function(){
   var root=document.documentElement;
@@ -228,7 +228,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
     $('sources').innerHTML=[['Citas',gs.cites],['Índice h',gs.h],['Índice i10',gs.i10]].filter(function(x){return x[1]!=null})
       .map(function(x){return '<div class="src"><span>'+x[0]+'</span><b>'+fmt(x[1])+'</b><small>Google Scholar</small></div>'}).join('');
     var st=d.stats;
-    $('kpis').innerHTML=[['artículos',st.articles],['Q1 (JCR o SJR)',st.q1],['Top 10 %',st.top10],['congresos',st.confs],['capítulos',st.chapters],['proyectos como IP',st.ip],['tesis dirigidas',st.phd],['TFM',st.tfm]]
+    $('kpis').innerHTML=[['artículos',st.articles],['Q1 (JCR o SJR)',st.q1],['Top 10 %',st.top10],['congresos',st.confs],['capítulos',st.chapters],['proyectos',st.projects],['como IP',st.ip],['tesis dirigidas',st.phd],['TFM',st.tfm]]
       .map(function(k){return '<span class="kpi"><b>'+fmt(k[1])+'</b> '+k[0]+'</span>'}).join('');
     renderCharts($('charts'));
     TABS.forEach(function(t){t.n=t.count(d)});
@@ -240,7 +240,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
   var TABS=[
     {id:'publicaciones',name:'Publicaciones',count:function(d){return d.pubs.length},render:renderPubs},
     {id:'congresos',name:'Congresos',count:function(d){return d.confs.length},render:renderConfs},
-    {id:'proyectos',name:'Proyectos',count:function(d){return d.projects.length},render:renderProjects},
+    {id:'proyectos',name:'Proyectos',count:function(d){return d.projects.filter(function(p){return p.kind==='Proyecto'}).length},render:renderProjects},
     {id:'becas',name:'Becas pre y postdoc',count:function(d){return becas(d).length},render:renderBecas},
     {id:'docencia',name:'Tesis y TFM',count:function(d){return d.theses.length},render:renderTheses},
     {id:'datos',name:'Datos y código',count:function(d){return d.openscience?d.openscience.items.length:0},render:renderOpen}
