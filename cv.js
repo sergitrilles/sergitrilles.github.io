@@ -16,7 +16,7 @@
     var mas=document.createElement('div'), boton=document.createElement('button'), vacio=document.createElement('p');
     mas.className='mas'; boton.className='btn'; boton.type='button'; mas.append(boton);
     vacio.className='vacio'; vacio.append(TXT.nada+' '); var otra=document.createElement('button'); otra.type='button'; otra.className='enlace'; otra.textContent=TXT.quitar; vacio.append(otra);
-    ul.after(vacio,mas);
+    vacio.hidden=mas.hidden=true; ul.after(vacio,mas);
 
     function pasa(x,v){
       for(var k in v){
@@ -71,19 +71,18 @@
     history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash);
   }
   (function(){ /* filtros que ya vienen en la dirección */
-    var x=paneles[activa()], q=new URLSearchParams(location.search), algo=false; if(!x.form) return;
+    var x=paneles[activa()], q=new URLSearchParams(location.search); if(!x.form) return;
     todos('[name]',x.form).forEach(function(c){
-      if(!q.has(c.name)) return; var v=q.get(c.name); algo=true;
+      if(!q.has(c.name)) return; var v=q.get(c.name);
       if(c.type==='radio'||c.type==='checkbox') c.checked=c.value===v;
       else if(c.tagName!=='SELECT'||[].some.call(c.options,function(o){return o.value===v})) c.value=v;
     });
-    if(algo) x.pinta();
   })();
-  for(var k in paneles) if(paneles[k].pinta) paneles[k].pinta();
 
   /* ── pestañas ── */
   var barra=document.querySelector('.tabs');
   function abre(id){
+    var p=paneles[id]; if(p.pinta&&!p.lista){p.lista=true; p.pinta()} /* cada lista se prepara al abrirla */
     raiz.dataset.tab=id;
     todos('a',barra).forEach(function(a){
       if(a.hash==='#'+id){a.setAttribute('aria-current','true'); barra.scrollLeft=a.offsetLeft-(barra.clientWidth-a.offsetWidth)/2}
