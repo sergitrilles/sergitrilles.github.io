@@ -439,7 +439,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
       $('prlist').innerHTML=L.map(function(p){
         var years=yr(p.start)+(p.end&&yr(p.end)!==yr(p.start)?'–'+yr(p.end):'');
         return '<li class="row"><span class="yr">'+years+'</span><div>'+(p.url?'<a class="ttl" href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.t)+' ↗</a>':'<span class="ttl">'+esc(p.t)+'</span>')+
-          '<div class="venue">'+esc(p.funder||'')+(p.ref?' · '+esc(p.ref):'')+'</div><div class="badges">'+(p.role==='IP'?'<span class="b ip">IP</span>':'<span class="b">'+esc(p.role)+'</span>')+'<span class="b">'+esc(p.scope)+'</span>'+(p.kind!=='Proyecto'?'<span class="b">'+esc(p.kind)+'</span>':'')+(p.status?'<span class="b">'+esc(p.status)+'</span>':'')+'</div></div>'+
+          '<div class="venue">'+esc(p.funder||'')+(p.ref?' · '+esc(p.ref):'')+'</div><div class="badges">'+(p.role==='IP'?'<span class="b ip">IP</span>':'<span class="b">'+esc(p.role)+'</span>')+'<span class="b">'+esc(p.scope)+'</span>'+(p.kind!=='Proyecto'?'<span class="b">'+esc(p.kind)+'</span>':'')+'</div></div>'+
           '<div class="side"><span class="money">'+eur(p.amt)+'</span></div></li>';
       }).join('')||'<li class="empty">Sin resultados.</li>';
     }

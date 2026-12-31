@@ -614,7 +614,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
       var tt=p.t||'', m=tt.match(/^([^:]{2,24}?)\s*(?::| - )\s*(.+)$/), name, rest;
       if(m){name=m[1];rest=m[2];} else { var a=tt.match(/\s([A-Z][A-Z0-9-]{3,})\s*$/); name=a?a[1]:tt; rest=a?tt.slice(0,a.index):''; }
       var nm=p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener"><b>'+esc(name)+'</b></a>':'<b>'+esc(name)+'</b>';
-      var meta=[p.funder, ym(p.start)+'–'+ym(p.end).slice(2), p.role==='IP'?t('IP'):null, p.status?t(p.status):null].filter(Boolean).join(' · ');
+      var meta=[p.funder, ym(p.start)+'–'+ym(p.end).slice(2), p.role==='IP'?t('IP'):null].filter(Boolean).join(' · ');
       return '<li>'+nm+(rest?': '+esc(rest):'')+'<small>'+esc(meta)+'</small></li>';
     }).join('');
   }
