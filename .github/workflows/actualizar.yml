@@ -16,7 +16,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Comprobar el acceso
         env:
@@ -27,13 +27,13 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: sergitrilles/web-cv-privado
           token: ${{ secrets.PRIVATE_TOKEN }}
           path: .privado
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -48,12 +48,15 @@ jobs:
           S2_API_KEY: ${{ secrets.S2_API_KEY }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
-        run: python .privado/tools/update_cv.py | grep -i -E "error|aviso" || true
+        # si el script falla, la tarea también: así GitHub avisa por correo en lugar de callarse
+        run: |
+          set -o pipefail
+          python .privado/tools/update_cv.py | grep -i -E "error|aviso" || [ "${PIPESTATUS[0]}" -eq 0 ]
 
       - name: Publicar
         run: |
           rm -rf .privado
           git config user.name "Sergi Trilles"
           git config user.email "sergitrilles@users.noreply.github.com"
-          git add data/cv.json
-          git diff --cached --quiet || { git commit -m "Actualiza datos"; git push; }
+          git add data/cv.json index.html cv.html va en 404.html visitas.html sitemap.xml
+          git diff --cached --quiet || { git commit -m "Actualiza datos"; git pull --rebase -q; git push; }

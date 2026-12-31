@@ -16,15 +16,15 @@ jobs:
   visitas:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: sergitrilles/web-cv-privado
           token: ${{ secrets.PRIVATE_TOKEN }}
           path: .privado
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
