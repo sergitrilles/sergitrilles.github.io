@@ -196,7 +196,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
   <footer><span>© 2026 Sergi Trilles Oliver</span><span class="org"><a href="https://www.uji.es/institucional/estructura/personal/?p_profesor=178620" target="_blank" rel="noopener">Universitat Jaume I</a> · <a href="https://www.init.uji.es/en/the-institute/" target="_blank" rel="noopener">INIT</a> · <a href="https://geotec.uji.es/" target="_blank" rel="noopener">GEOTEC</a></span><span>Citas: Google Scholar</span></footer>
 </div>
 
-<script src="i18n.js?v=22"></script>
+<script src="i18n.js?v=25"></script>
 <script>
 (function(){
   var root=document.documentElement;
@@ -439,7 +439,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
       $('prlist').innerHTML=L.map(function(p){
         var years=yr(p.start)+(p.end&&yr(p.end)!==yr(p.start)?'–'+yr(p.end):'');
         return '<li class="row"><span class="yr">'+years+'</span><div>'+(p.url?'<a class="ttl" href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.t)+' ↗</a>':'<span class="ttl">'+esc(p.t)+'</span>')+
-          '<div class="venue">'+esc(p.funder||'')+(p.ref?' · '+esc(p.ref):'')+'</div><div class="badges">'+(p.role==='IP'?'<span class="b ip">IP</span>':'<span class="b">'+esc(p.role)+'</span>')+'<span class="b">'+esc(p.scope)+'</span>'+(p.kind!=='Proyecto'?'<span class="b">'+esc(p.kind)+'</span>':'')+'</div></div>'+
+          '<div class="venue">'+esc(p.funder||'')+(p.ref?' · '+esc(p.ref):'')+'</div><div class="badges">'+(p.role==='IP'?'<span class="b ip">IP</span>':'<span class="b">'+esc(p.role)+'</span>')+'<span class="b">'+esc(p.scope)+'</span>'+(p.kind!=='Proyecto'?'<span class="b">'+esc(p.kind)+'</span>':'')+(p.status?'<span class="b">'+esc(p.status)+'</span>':'')+'</div></div>'+
           '<div class="side"><span class="money">'+eur(p.amt)+'</span></div></li>';
       }).join('')||'<li class="empty">Sin resultados.</li>';
     }

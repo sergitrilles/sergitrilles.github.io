@@ -13,6 +13,7 @@
     'Cambiar entre tema claro y oscuro': ['Canviar entre tema clar i fosc', 'Switch between light and dark theme'],
     'Idioma': ['Idioma', 'Language'],
     'Inicio': ['Inici', 'Home'],
+    'concesión provisional': ['concessió provisional', 'provisionally awarded'],
     'Otros proyectos en curso': ['Altres projectes en curs', 'Other ongoing projects'],
     'desde {y}': ['des de {y}', 'from {y}'],
     'IP': ['IP', 'PI'],
